@@ -522,6 +522,8 @@
   .sub{font-size:.85rem;color:var(--muted);text-align:center;margin-top:-6px}
   .quick input{width:100%;background:#0A0A0C;border:1px solid var(--border);border-radius:12px;color:#fff;padding:13px 14px;font-size:16px;outline:none}
   .quick input:focus{border-color:var(--yellow)}
+  .quick input.bad{border-color:var(--red);box-shadow:0 0 0 2px rgba(255,59,48,.35)}
+  .err{color:#FF6961;font-size:.88rem;font-weight:700;margin-top:-4px}
   .tip{font-size:.98rem;text-align:center;color:#E4E4E7;padding-top:4px;border-top:1px solid var(--border)}
   .tip b{color:var(--yellow)}
   .more-h{font-size:1.1rem;font-weight:800;margin:34px 0 10px;color:var(--muted)}
@@ -546,10 +548,11 @@
       <p class="hero-lead">Tell them to stop. <strong>Takes 30 seconds.</strong></p>
 
       <div class="quick">
-        <input id="phoneInput" type="tel" inputmode="tel" placeholder="Your cell # (optional)" autocomplete="off" aria-label="Your cell number, optional">
-        <a id="emailAllBtn" class="btn btn-primary big" href="#" data-goatcounter-click="email-all" data-goatcounter-title="Email them all">📧 Email them all</a>
+        <input id="phoneInput" type="tel" inputmode="tel" placeholder="Your cell # (required)" autocomplete="tel" aria-label="Your cell number, required" required>
+        <div class="err" id="phoneErr" hidden>Enter your 10-digit cell # first, so they know which number to remove.</div>
+        <a id="emailAllBtn" class="btn btn-primary big gated" data-count="email-all" href="#">📧 Email them all</a>
         <div class="sub">Opens your email, ready to send.</div>
-        <a id="waDreamBtn" class="btn btn-wa big" target="_blank" rel="noopener noreferrer" href="#" data-goatcounter-click="whatsapp-dream-raffle" data-goatcounter-title="WhatsApp The Dream Raffle">💬 WhatsApp The Dream Raffle</a>
+        <a id="waDreamBtn" class="btn btn-wa big gated" data-count="whatsapp-dream-raffle" target="_blank" rel="noopener noreferrer" href="#">💬 WhatsApp The Dream Raffle</a>
         <div class="tip">New spam text? <b>Reply STOP. Report junk.</b> Don't buy.</div>
       </div>
     </header>
@@ -559,11 +562,11 @@
     <details class="more">
       <summary>Contact each site</summary>
       <div class="in">
-        <div class="row"><div><b>Rayze</b><small>nj@duvys.com · 732-917-8900</small></div><div class="p-actions"><a class="btn btn-primary btn-sm mail-link" data-to="nj@duvys.com" data-name="Rayze" href="#" data-goatcounter-click="email-rayze">Email</a><a class="btn btn-secondary btn-sm" href="tel:+17329178900">Call</a></div></div>
-        <div class="row"><div><b>Spyn</b><small>contact@surjcom.com</small></div><a class="btn btn-primary btn-sm mail-link" data-to="contact@surjcom.com" data-name="Spyn" href="#" data-goatcounter-click="email-spyn">Email</a></div>
-        <div class="row"><div><b>HarpGive</b><small>info@harpgive.com</small></div><a class="btn btn-primary btn-sm mail-link" data-to="info@harpgive.com" data-name="HarpGive" href="#" data-goatcounter-click="email-harpgive">Email</a></div>
+        <div class="row"><div><b>Rayze</b><small>nj@duvys.com · 732-917-8900</small></div><div class="p-actions"><a class="btn btn-primary btn-sm mail-link gated" data-to="nj@duvys.com" data-name="Rayze" data-count="email-rayze" href="#">Email</a><a class="btn btn-secondary btn-sm" href="tel:+17329178900">Call</a></div></div>
+        <div class="row"><div><b>Spyn</b><small>contact@surjcom.com</small></div><a class="btn btn-primary btn-sm mail-link gated" data-to="contact@surjcom.com" data-name="Spyn" data-count="email-spyn" href="#">Email</a></div>
+        <div class="row"><div><b>HarpGive</b><small>info@harpgive.com</small></div><a class="btn btn-primary btn-sm mail-link gated" data-to="info@harpgive.com" data-name="HarpGive" data-count="email-harpgive" href="#">Email</a></div>
         <div class="row"><div><b>Fundvisers</b><small>Contact form</small></div><div class="p-actions"><a class="btn btn-primary btn-sm" href="https://fundvisers.com/#start" target="_blank" rel="noopener noreferrer" data-goatcounter-click="fundvisers-form">Open form</a><button type="button" class="btn btn-secondary btn-sm" id="copyScriptBtn">Copy message</button></div></div>
-        <div class="row"><div><b>Connext</b><small>support@connext.ms</small></div><a class="btn btn-primary btn-sm mail-link" data-to="support@connext.ms" data-name="Connext" href="#" data-goatcounter-click="email-connext">Email</a></div>
+        <div class="row"><div><b>Connext</b><small>support@connext.ms</small></div><a class="btn btn-primary btn-sm mail-link gated" data-to="support@connext.ms" data-name="Connext" data-count="email-connext" href="#">Email</a></div>
         <div class="row"><div><b>The Dream Raffle</b><small>WhatsApp 516-751-5807</small></div></div>
       </div>
     </details>
@@ -619,8 +622,11 @@
   const URL = "https://notbuyingit.github.io";
 
   function show(m){ toast.textContent = m; toast.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 2000); }
+  function digits(){ let d = (phoneInput.value || "").replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1); return d; }
+  function valid(){ return digits().length === 10; }
+  function pretty(){ const d = digits(); return d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6); }
   function body(){
-    const n = (phoneInput.value || "").trim();
+    const n = valid() ? pretty() : "";
     return "I never signed up for your raffle texts. Please remove my number" + (n ? " (" + n + ")" : "") + " from every list, and tell your sellers to stop texting me.";
   }
   const mail = to => "mailto:" + to + "?subject=" + encodeURIComponent(SUBJECT) + "&body=" + encodeURIComponent(body());
@@ -632,8 +638,19 @@
   }
 
   $("waShareBtn").href = "https://wa.me/?text=" + encodeURIComponent("Sick of raffle spam texts? 30 seconds to tell them to stop 👉 " + URL);
-  phoneInput.addEventListener("input", update);
-  $("copyScriptBtn").addEventListener("click", async () => {
+  const err = $("phoneErr");
+  function need(e){
+    if (valid()) { err.hidden = true; phoneInput.classList.remove("bad"); return false; }
+    e.preventDefault();
+    err.hidden = false; phoneInput.classList.add("bad"); phoneInput.focus();
+    phoneInput.scrollIntoView({block: "center", behavior: "smooth"});
+    return true;
+  }
+  function count(name){ try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: name, title: name, event: true}); } catch (e) {} }
+  document.querySelectorAll(".gated").forEach(a => a.addEventListener("click", e => { if (!need(e)) count(a.dataset.count); }));
+  phoneInput.addEventListener("input", () => { update(); if (valid()) { err.hidden = true; phoneInput.classList.remove("bad"); } });
+  $("copyScriptBtn").addEventListener("click", async (e) => {
+    if (need(e)) return;
     try { await navigator.clipboard.writeText(body()); show("Message copied"); } catch (e) { show("Couldn't copy"); }
   });
   $("copyUrlBtn").addEventListener("click", async () => {
