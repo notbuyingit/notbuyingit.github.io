@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Not Buying It: Stop Charity Raffle Spam Texts</title>
+<title>Not Buying It</title>
 <meta name="description" content="Raffle spam texts keep coming from new numbers after you reply STOP. One-tap complaint emails, carrier reporting, and how to stop feeding it." />
 <meta property="og:title" content="Mazal Tov! You've Won Another Raffle Spam Text." />
 <meta property="og:description" content="One phone. 300+ raffle spam texts. Here's why replying STOP isn't enough, and 1-tap ways to fight back in 10 seconds." />
@@ -46,7 +46,7 @@
       radial-gradient(ellipse 90% 420px at 50% 0%, rgba(255, 59, 48, 0.14), rgba(10, 10, 12, 0) 70%),
       var(--bg);
     min-height: 100vh;
-    padding-bottom: 92px;
+    padding-bottom: 32px;
   }
 
   a { color: inherit; text-decoration: none; }
@@ -516,400 +516,130 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+
+  .quick{background:var(--surface);border:1px solid rgba(255,212,38,.45);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .big{width:100%;font-size:1.12rem;padding:17px 18px;border-radius:14px}
+  .sub{font-size:.85rem;color:var(--muted);text-align:center;margin-top:-6px}
+  .quick input{width:100%;background:#0A0A0C;border:1px solid var(--border);border-radius:12px;color:#fff;padding:13px 14px;font-size:16px;outline:none}
+  .quick input:focus{border-color:var(--yellow)}
+  .tip{font-size:.98rem;text-align:center;color:#E4E4E7;padding-top:4px;border-top:1px solid var(--border)}
+  .tip b{color:var(--yellow)}
+  .more-h{font-size:1.1rem;font-weight:800;margin:34px 0 10px;color:var(--muted)}
+  details.more{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:10px}
+  details.more>summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:800;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
+  details.more>summary::-webkit-details-marker{display:none}
+  details.more>summary::after{content:"+";color:var(--yellow);font-size:1.4rem;font-weight:700;line-height:1}
+  details.more[open]>summary::after{content:"\2013"}
+  details.more .in{padding:0 18px 18px;display:flex;flex-direction:column;gap:10px;font-size:.93rem;color:#D4D4D8}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--border)}
+  .row:last-child{border-bottom:none}
+  .row b{color:#fff;font-size:1rem}
+  .row small{display:block;color:var(--muted);font-size:.8rem}
+  .bul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 </style>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="eyebrow">🎟️ Not Buying It · Community Spam Guide</div>
-      <h1>
-        YOU'VE WON ANOTHER<br/>
-        <span class="red">RAFFLE SPAM</span> TEXT.
-      </h1>
-      <p class="hero-lead">
-        One phone. <strong>300+ unsolicited raffle texts.</strong> Replying <strong>STOP</strong> doesn't make them go away, because they keep coming from <strong>new numbers</strong>, with <strong>seller tracking codes</strong> in the links.
-      </p>
-      <div class="hero-actions">
-        <a href="#optout" class="btn btn-primary">1-Tap Opt-Out Emails</a>
-        <a href="#report" class="btn btn-secondary">Report Carriers &amp; Regulators</a>
-      </div>
+      <div class="eyebrow">#NotBuyingIt</div>
+      <h1>YOU'VE WON ANOTHER<br/><span class="red">RAFFLE SPAM</span> TEXT.</h1>
+      <p class="hero-lead">Tell them to stop. <strong>Takes 30 seconds.</strong></p>
 
-      <div class="chat-box" aria-label="Example spam text exchange">
-        <div class="chat-meta">Unknown number · 8:47 PM</div>
-        <div class="bubble-in">
-          LAST CHANCE! $100K live draw TONIGHT. Only 95 tix left! 🔥 <code>Stop2End</code>
-        </div>
-        <div class="bubble-out">STOP</div>
-        <div class="chat-meta">New number · 2 days later · <span class="late">9:29 PM</span></div>
-        <div class="bubble-in">
-          Win a VIP suite! 🎉 Spin now, drawing Sunday! <code>Stop2Quit</code>
-        </div>
+      <div class="quick">
+        <input id="phoneInput" type="tel" inputmode="tel" placeholder="Your cell # (optional)" autocomplete="off" aria-label="Your cell number, optional">
+        <a id="emailAllBtn" class="btn btn-primary big" href="#" data-goatcounter-click="email-all" data-goatcounter-title="Email them all">📧 Email them all</a>
+        <div class="sub">Opens your email, ready to send.</div>
+        <a id="waDreamBtn" class="btn btn-wa big" target="_blank" rel="noopener noreferrer" href="#" data-goatcounter-click="whatsapp-dream-raffle" data-goatcounter-title="WhatsApp The Dream Raffle">💬 WhatsApp The Dream Raffle</a>
+        <div class="tip">New spam text? <b>Reply STOP. Report junk.</b> Don't buy.</div>
       </div>
     </header>
 
-    <!-- SECTION 1: 1-TAP OPT OUT -->
-    <section id="optout">
-      <div class="sec-kicker">Step 1 · Hit The Platforms</div>
-      <h2>Tell the 6 Platforms You're Done</h2>
-      <p class="sec-sub">
-        Most of the links in these spam texts run through the 6 platforms below. They host the campaigns. They aren't necessarily the ones pressing send, but they can enforce opt-in rules and cut off sellers who spam.
-      </p>
+    <div class="more-h">More (optional)</div>
 
-      <div class="prefill-bar">
-        <label for="phoneInput">Optional: Add your phone # to auto-fill every message below</label>
-        <div class="prefill-row">
-          <input id="phoneInput" type="tel" placeholder="e.g. 718-555-0199 (optional)" autocomplete="off" />
-          <button type="button" class="btn btn-secondary btn-sm" id="clearPhone">Clear</button>
-        </div>
-        <div class="privacy-note">🔒 Stays 100% in your browser. Nothing is stored, logged, or sent to any server.</div>
+    <details class="more">
+      <summary>Contact each site</summary>
+      <div class="in">
+        <div class="row"><div><b>Rayze</b><small>nj@duvys.com · 732-917-8900</small></div><div class="p-actions"><a class="btn btn-primary btn-sm mail-link" data-to="nj@duvys.com" data-name="Rayze" href="#" data-goatcounter-click="email-rayze">Email</a><a class="btn btn-secondary btn-sm" href="tel:+17329178900">Call</a></div></div>
+        <div class="row"><div><b>Spyn</b><small>contact@surjcom.com</small></div><a class="btn btn-primary btn-sm mail-link" data-to="contact@surjcom.com" data-name="Spyn" href="#" data-goatcounter-click="email-spyn">Email</a></div>
+        <div class="row"><div><b>HarpGive</b><small>info@harpgive.com</small></div><a class="btn btn-primary btn-sm mail-link" data-to="info@harpgive.com" data-name="HarpGive" href="#" data-goatcounter-click="email-harpgive">Email</a></div>
+        <div class="row"><div><b>Fundvisers</b><small>Contact form</small></div><div class="p-actions"><a class="btn btn-primary btn-sm" href="https://fundvisers.com/#start" target="_blank" rel="noopener noreferrer" data-goatcounter-click="fundvisers-form">Open form</a><button type="button" class="btn btn-secondary btn-sm" id="copyScriptBtn">Copy message</button></div></div>
+        <div class="row"><div><b>Connext</b><small>support@connext.ms</small></div><a class="btn btn-primary btn-sm mail-link" data-to="support@connext.ms" data-name="Connext" href="#" data-goatcounter-click="email-connext">Email</a></div>
+        <div class="row"><div><b>The Dream Raffle</b><small>WhatsApp 516-751-5807</small></div></div>
       </div>
+    </details>
 
-      <div class="blast-card">
-        <h3>⚡ Fastest Option: Email All 4 Email Platforms in One Tap</h3>
-        <p>Opens your email app with Rayze, Spyn, HarpGive, and Connext pre-addressed and the opt-out demand already written. (Fundvisers uses a site contact form, and The Dream Raffle uses WhatsApp below.)</p>
-        <div>
-          <a id="emailAllBtn" class="btn btn-primary btn-sm" href="#">Email All 4 Platforms Now</a>
-          <button type="button" class="btn btn-secondary btn-sm" id="copyScriptBtn">Copy Opt-Out Script</button>
-        </div>
+    <details class="more">
+      <summary>Why STOP doesn't work</summary>
+      <div class="in">
+        <ul class="bul">
+          <li>New texts come from new numbers.</li>
+          <li>Links carry seller codes like <code>ref=1012</code> and <code>aff=/5</code>.</li>
+          <li>Opt-outs are written as <code>Stop2End</code>. Reply plain <b>STOP</b>.</li>
+        </ul>
       </div>
+    </details>
 
-      <div class="platform-list">
-        <div class="p-card">
-          <div class="p-top">
-            <div>
-              <div class="p-name"><span class="p-num">1</span> Rayze <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">rayze.it</span></div>
-              <div class="p-meta">Operated by Duvys Media (Lakewood, NJ) · nj@duvys.com · 732-917-8900</div>
-            </div>
-          </div>
-          <div class="p-actions">
-            <a class="btn btn-primary btn-sm mail-link" data-to="nj@duvys.com" data-name="Rayze" href="#">1-Tap Email</a>
-            <a class="btn btn-secondary btn-sm" href="tel:+17329178900">Call 732-917-8900</a>
-          </div>
-        </div>
-
-        <div class="p-card">
-          <div class="p-top">
-            <div>
-              <div class="p-name"><span class="p-num">2</span> Spyn <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">spyn.it</span></div>
-              <div class="p-meta">Credited to SurjCom LLC (Long Branch, NJ) · contact@surjcom.com</div>
-            </div>
-          </div>
-          <div class="p-actions">
-            <a class="btn btn-primary btn-sm mail-link" data-to="contact@surjcom.com" data-name="Spyn" href="#">1-Tap Email</a>
-          </div>
-        </div>
-
-        <div class="p-card">
-          <div class="p-top">
-            <div>
-              <div class="p-name"><span class="p-num">3</span> HarpGive <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">harpgive.com</span></div>
-              <div class="p-meta">Digital raffle &amp; spin-to-pay platform · info@harpgive.com</div>
-            </div>
-          </div>
-          <div class="p-actions">
-            <a class="btn btn-primary btn-sm mail-link" data-to="info@harpgive.com" data-name="HarpGive" href="#">1-Tap Email</a>
-          </div>
-        </div>
-
-        <div class="p-card">
-          <div class="p-top">
-            <div>
-              <div class="p-name"><span class="p-num">4</span> Fundvisers <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">fundvisers.com</span></div>
-              <div class="p-meta">Watch &amp; luxury prize spin raffles · Contact form on fundvisers.com</div>
-            </div>
-          </div>
-          <div class="p-actions">
-            <a class="btn btn-primary btn-sm" href="https://fundvisers.com/#start" target="_blank" rel="noopener noreferrer">Open Site Contact</a>
-            <button type="button" class="btn btn-secondary btn-sm copy-inline-btn" data-name="Fundvisers">Copy Script</button>
-          </div>
-        </div>
-
-        <div class="p-card">
-          <div class="p-top">
-            <div>
-              <div class="p-name"><span class="p-num">5</span> Connext <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">connext.ms</span></div>
-              <div class="p-meta">Messaging / campaign routing · support@connext.ms</div>
-            </div>
-          </div>
-          <div class="p-actions">
-            <a class="btn btn-primary btn-sm mail-link" data-to="support@connext.ms" data-name="Connext" href="#">1-Tap Email</a>
-          </div>
-        </div>
-
-        <div class="p-card">
-          <div class="p-top">
-            <div>
-              <div class="p-name"><span class="p-num">6</span> The Dream Raffle <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">thedreamraffle.org</span></div>
-              <div class="p-meta">Am Yisrael Chai raffle · WhatsApp 516-751-5807</div>
-            </div>
-          </div>
-          <div class="p-actions">
-            <a id="waDreamBtn" class="btn btn-wa btn-sm" target="_blank" rel="noopener noreferrer" href="#">1-Tap WhatsApp Opt-Out</a>
-          </div>
+    <details class="more">
+      <summary>Report them</summary>
+      <div class="in">
+        <div>Forward the text to <b>7726</b> (Google Voice: use Report spam).</div>
+        <div class="link-row">
+          <a class="btn btn-secondary btn-sm" href="https://www.bandwidth.com/legal/report-a-phone-number/" target="_blank" rel="noopener noreferrer">Bandwidth</a>
+          <a class="btn btn-secondary btn-sm" href="https://consumercomplaints.fcc.gov/" target="_blank" rel="noopener noreferrer">FCC</a>
+          <a class="btn btn-secondary btn-sm" href="https://www.charitiesnys.com/" target="_blank" rel="noopener noreferrer">NY Charities</a>
+          <a class="btn btn-secondary btn-sm" href="https://www.njconsumeraffairs.gov/lgccc" target="_blank" rel="noopener noreferrer">NJ Raffles</a>
+          <a class="btn btn-secondary btn-sm" href="https://www.oag.ca.gov/charities/raffles" target="_blank" rel="noopener noreferrer">CA Raffles</a>
         </div>
       </div>
+    </details>
 
-      <div class="script-box">
-        <div class="script-label">Pre-Filled Message Preview</div>
-        <div class="script-text" id="scriptPreview"></div>
+    <details class="more">
+      <summary>Aren't charities exempt?</summary>
+      <div class="in">
+        <div>From Do Not Call, mostly yes. From state raffle laws, no. NJ and CA don't allow online raffle ticket sales, and NY requires state approval first.</div>
       </div>
-    </section>
+    </details>
 
-    <!-- SECTION 2: HOW THE SPAM WORKS -->
-    <section id="how">
-      <div class="sec-kicker">What's Actually Happening</div>
-      <h2>Why Replying "STOP" Never Stops It</h2>
-      <p class="sec-sub">
-        When you look closely at the links, area codes, and checkout pages across hundreds of these texts, the same playbook repeats over and over:
-      </p>
+    <div style="margin:22px 0 8px"><a id="waShareBtn" class="btn btn-wa big" target="_blank" rel="noopener noreferrer" href="#" data-goatcounter-click="share-whatsapp" data-goatcounter-title="Share with friends">Share with friends</a></div>
+    <div style="text-align:center"><button type="button" class="btn btn-secondary btn-sm" id="copyUrlBtn">Copy link</button></div>
 
-      <div class="grid-2">
-        <div class="info-card">
-          <span class="tag">Follow The Money</span>
-          <h3>Commissioned Affiliate Codes</h3>
-          <p>
-            Look at the end of the links: <code>?ref=1012</code>, <code>?aff=/5</code>, <code>?aff=aj2</code>, <code>?utm_campaign=18.y</code>. Codes like these credit each sale to a seller, and the same codes keep turning up across different raffles.
-          </p>
-        </div>
-
-        <div class="info-card">
-          <span class="tag">Number Rotation</span>
-          <h3>Burner "Snowshoeing" Numbers</h3>
-          <p>
-            Texts arrive from random MS (601), AR (501), TX (254), MO (660), OH (419), and 833 toll-free numbers. Blocking or replying STOP to one number doesn't stop the next burner number two days later.
-          </p>
-        </div>
-
-        <div class="info-card">
-          <span class="tag gold">Watch For This</span>
-          <h3>Mashed-Up Opt-Out Words</h3>
-          <p>
-            Notice <code>Stop2End</code>, <code>StopEnds</code>, <code>Stop2Quit</code>, and <code>ReplyStop</code> jammed together without spaces? Always reply with the single clean word <strong>STOP</strong> so carriers log the revocation.
-          </p>
-        </div>
-
-        <div class="info-card">
-          <span class="tag gold">Pressure Tactics</span>
-          <h3>Late-Night Blasts &amp; Spin-to-Pay</h3>
-          <p>
-            Late-night texts push urgency ("Only 95 left!", "Draw TONIGHT!"). Check the live page before you believe the count. Many checkouts are "spin-to-pay," where a random spin decides what you're charged.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: REPORT TO CARRIERS & REGULATORS -->
-    <section id="report">
-      <div class="sec-kicker">Step 2 · Cut Off Their Infrastructure</div>
-      <h2>Report the Carriers &amp; Regulators</h2>
-      <p class="sec-sub">
-        Wholesale SMS carriers can suspend an entire spammer's account at once. State regulators can pull raffle and fundraising privileges.
-      </p>
-
-      <div class="step-list">
-        <div class="step">
-          <div class="step-badge">1</div>
-          <div>
-            <h3>Reply "STOP" (exact word) &amp; Screenshot Every Text</h3>
-            <p>
-              Take a screenshot showing the full sender number, timestamp, and message. Reply with the single clean word <strong>STOP</strong> (never <code>Stop2End</code>) so carrier gateways register your opt-out. If a sender keeps texting after your STOP, that screenshot is your best evidence.
-            </p>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-badge">2</div>
-          <div>
-            <h3>Forward to 7726 (SPAM) &amp; Report the Wholesale Carrier</h3>
-            <p>
-              Forward every spam text to <strong>7726</strong> (on Google Voice, use Report spam instead, since it can't text 7726). Then run the sender number through a free carrier lookup: some of these rotating numbers trace back to wholesale carriers like Bandwidth.
-            </p>
-            <div class="link-row">
-              <a class="btn btn-secondary btn-sm" href="https://freecarrierlookup.com/" target="_blank" rel="noopener noreferrer">FreeCarrierLookup</a>
-              <a class="btn btn-secondary btn-sm" href="https://www.bandwidth.com/legal/report-a-phone-number/" target="_blank" rel="noopener noreferrer">Bandwidth Abuse Form</a>
-              <a class="btn btn-secondary btn-sm" href="mailto:stopspam@twilio.com?subject=Unsolicited%20SMS%20Spam%20Report">Email Twilio Abuse</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-badge">3</div>
-          <div>
-            <h3>Report Unlicensed Online Raffles &amp; Deceptive Claims</h3>
-            <p>
-              While federal Do-Not-Call rules broadly exempt tax-exempt nonprofits, <strong>state charitable gaming and charity regulators</strong> strictly regulate online raffles, paid third-party promoters, and deceptive fundraising claims.
-            </p>
-            <div class="link-row">
-              <a class="btn btn-secondary btn-sm" href="https://consumercomplaints.fcc.gov/" target="_blank" rel="noopener noreferrer">FCC Complaint</a>
-              <a class="btn btn-secondary btn-sm" href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener noreferrer">FTC Report</a>
-              <a class="btn btn-secondary btn-sm" href="https://www.oag.ca.gov/charities/raffles" target="_blank" rel="noopener noreferrer">CA AG Raffles</a>
-              <a class="btn btn-secondary btn-sm" href="https://www.njconsumeraffairs.gov/lgccc" target="_blank" rel="noopener noreferrer">NJ LGCCC (Raffles)</a>
-              <a class="btn btn-secondary btn-sm" href="https://www.charitiesnys.com/" target="_blank" rel="noopener noreferrer">NY Charities Bureau</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: LEGAL MYTHBUSTER -->
-    <section id="laws">
-      <div class="sec-kicker">Know What Actually Works</div>
-      <h2>"Aren't Charities Exempt From Spam Laws?"</h2>
-      <div class="legal-box">
-        <p>
-          <strong>Partly. That's why carrier and state raffle rules matter more than Do-Not-Call.</strong> Under federal TCPA rules, messages sent by or on behalf of a tax-exempt nonprofit are generally exempt from the National Do-Not-Call Registry and the federal 8 a.m. to 9 p.m. quiet hours, even when commissioned marketers send them. That is why relying on the Do-Not-Call list alone rarely stops these texts.
-        </p>
-        <p>
-          <strong>Carrier rules do NOT exempt spam:</strong> Texting networks' own rules ban rotating numbers to dodge spam filters ("snowshoeing"), nonprofit or not. Forwarding every text to <strong>7726</strong> and filing carrier abuse reports hits where it actually hurts.
-        </p>
-        <p>
-          <strong>State online raffle laws are strict:</strong> California's Attorney General confirms that <strong>Cal. Penal Code § 320.5</strong> prohibits running a raffle or selling tickets over the Internet and requires at least 90% of gross receipts to go to California charitable purposes. In New Jersey, raffle tickets generally have to be sold in person or by mail, not online. New York requires Gaming Commission approval before raffle tickets are sold online, and only to buyers located in New York.
-        </p>
-        <p>
-          <strong>Want to catch who leaked your number next time?</strong> Give each charity or raffle checkout a unique Google Voice number or <code>yourname+org@gmail.com</code> alias. Whichever one starts getting unrelated raffle texts tells you exactly where your data went.
-        </p>
-      </div>
-    </section>
-
-    <!-- SECTION 5: SHARE / REPOST -->
-    <section id="share">
-      <div class="sec-kicker">Step 3 · Starve The Spam</div>
-      <h2>Don't Buy From Spam. Share This.</h2>
-      <p class="sec-sub">
-        These texts keep coming because enough people click and buy. If you want to help a cause, go straight to a charity you trust, never through an unsolicited text link.
-      </p>
-      <div class="hero-actions">
-        <a id="waShareBtn" class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="#">Share on WhatsApp</a>
-        <button type="button" class="btn btn-primary" id="copyUrlBtn">Copy Link</button>
-        <a class="btn btn-secondary" href="./notbuyingit-whatsapp-status.png" download="notbuyingit-whatsapp-status.png">Download Status Image</a>
-      </div>
-    </section>
-
-    <footer>
-      <p>
-        <strong>Disclaimer:</strong> This page is a community consumer-awareness resource based on publicly available contact information, recipient-logged text messages, and published federal/state statutes. Nothing here is legal advice; consult a licensed TCPA or consumer-protection attorney for legal counsel. Listing a software or fundraising platform indicates that links observed in unsolicited texts routed through that platform, not an allegation that the software vendor personally sent the SMS messages.
-      </p>
+    <footer style="margin-top:28px">
+      <p>Not legal advice. A site listed here means spam links went through it, not that it sent the texts. Nothing you type is saved.</p>
     </footer>
   </div>
 
-  <!-- Sticky bottom action bar -->
-  <div class="sticky-bar">
-    <div class="sticky-inner">
-      <a id="stickyEmailAll" class="btn btn-primary" href="#">1-Tap Email All 4</a>
-      <a id="stickyWaShare" class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="#">Share on WhatsApp</a>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">Copied to clipboard!</div>
+  <div class="toast" id="toast">Copied!</div>
 
 <script>
 (function () {
-  const phoneInput = document.getElementById("phoneInput");
-  const clearPhone = document.getElementById("clearPhone");
-  const scriptPreview = document.getElementById("scriptPreview");
-  const emailAllBtn = document.getElementById("emailAllBtn");
-  const stickyEmailAll = document.getElementById("stickyEmailAll");
-  const waDreamBtn = document.getElementById("waDreamBtn");
-  const copyScriptBtn = document.getElementById("copyScriptBtn");
-  const copyUrlBtn = document.getElementById("copyUrlBtn");
-  const waShareBtn = document.getElementById("waShareBtn");
-  const stickyWaShare = document.getElementById("stickyWaShare");
-  const toast = document.getElementById("toast");
+  const $ = id => document.getElementById(id);
+  const phoneInput = $("phoneInput"), toast = $("toast");
+  const ALL = ["nj@duvys.com","contact@surjcom.com","info@harpgive.com","support@connext.ms"].join(",");
+  const SUBJECT = "Stop the raffle spam texts";
+  const URL = "https://notbuyingit.github.io";
 
-  const ALL_EMAILS = [
-    "nj@duvys.com",
-    "contact@surjcom.com",
-    "info@harpgive.com",
-    "support@connext.ms"
-  ].join(",");
+  function show(m){ toast.textContent = m; toast.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 2000); }
+  function body(){
+    const n = (phoneInput.value || "").trim();
+    return "I never signed up for your raffle texts. Please remove my number" + (n ? " (" + n + ")" : "") + " from every list, and tell your sellers to stop texting me.";
+  }
+  const mail = to => "mailto:" + to + "?subject=" + encodeURIComponent(SUBJECT) + "&body=" + encodeURIComponent(body());
 
-  const SUBJECT = "STOP: Unsolicited raffle spam texts. Remove my number";
-
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add("show");
-    clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  function update(){
+    $("emailAllBtn").href = mail(ALL);
+    $("waDreamBtn").href = "https://wa.me/15167515807?text=" + encodeURIComponent(body());
+    document.querySelectorAll(".mail-link").forEach(a => { a.href = mail(a.dataset.to); });
   }
 
-  function buildBody(platformName) {
-    const raw = (phoneInput.value || "").trim();
-    const numLabel = raw ? " (" + raw + ")" : "";
-    const target = platformName ? (" linked to " + platformName) : "";
-    return (
-      "Hello,\n\n" +
-      "I am receiving unsolicited raffle spam text messages from rotating phone numbers" + target + ".\n\n" +
-      "I never signed up for raffle texts. Please permanently remove my number" + numLabel + " from every list and campaign on your platform, and require your sellers and affiliates to stop texting me immediately.\n\n" +
-      "Please confirm removal in writing."
-    );
-  }
-
-  function updateLinks() {
-    const genericBody = buildBody("");
-    scriptPreview.textContent = genericBody;
-
-    const allHref = "mailto:" + ALL_EMAILS +
-      "?subject=" + encodeURIComponent(SUBJECT) +
-      "&body=" + encodeURIComponent(genericBody);
-    emailAllBtn.href = allHref;
-    stickyEmailAll.href = allHref;
-
-    document.querySelectorAll(".mail-link").forEach((el) => {
-      const to = el.getAttribute("data-to");
-      const name = el.getAttribute("data-name");
-      el.href = "mailto:" + to +
-        "?subject=" + encodeURIComponent(SUBJECT) +
-        "&body=" + encodeURIComponent(buildBody(name));
-    });
-
-    const dreamBody = buildBody("The Dream Raffle");
-    waDreamBtn.href = "https://wa.me/15167515807?text=" + encodeURIComponent(dreamBody);
-  }
-
-  const shareText =
-    "Tired of getting 9 PM raffle spam texts from new numbers every time you reply STOP? Here's who's behind the links + 1-tap ways to make it stop 👉 https://notbuyingit.github.io";
-  const waShareHref = "https://wa.me/?text=" + encodeURIComponent(shareText);
-  waShareBtn.href = waShareHref;
-  stickyWaShare.href = waShareHref;
-
-  phoneInput.addEventListener("input", updateLinks);
-  clearPhone.addEventListener("click", () => {
-    phoneInput.value = "";
-    updateLinks();
-    phoneInput.focus();
+  $("waShareBtn").href = "https://wa.me/?text=" + encodeURIComponent("Sick of raffle spam texts? 30 seconds to tell them to stop 👉 " + URL);
+  phoneInput.addEventListener("input", update);
+  $("copyScriptBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(body()); show("Message copied"); } catch (e) { show("Couldn't copy"); }
   });
-
-  copyScriptBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(buildBody(""));
-      showToast("Opt-out script copied!");
-    } catch {
-      showToast("Select and copy the script below");
-    }
+  $("copyUrlBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(URL); show("Link copied"); } catch (e) { show(URL); }
   });
-
-  document.querySelectorAll(".copy-inline-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const name = btn.getAttribute("data-name") || "";
-      try {
-        await navigator.clipboard.writeText(buildBody(name));
-        showToast("Script copied for " + name + "!");
-      } catch {
-        showToast("Select and copy the script below");
-      }
-    });
-  });
-
-  copyUrlBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText("https://notbuyingit.github.io");
-      showToast("Link copied!");
-    } catch {
-      showToast("https://notbuyingit.github.io");
-    }
-  });
-
-  updateLinks();
+  update();
 })();
 </script>
 </body>
