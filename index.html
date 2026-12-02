@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not Buying It</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a neighborhood campaign, loud but civil
+   IDEA a strip of raffle tickets, each one torn off and handed back
+   PICTURE the six tickets themselves, ranked, each with its complaint button
+   COLOUR fixed night palette from the status image: black ground, ticket yellow, stop-sign red
+   TYPE Anton for names and titles, Inter for everything read
+   LAYOUT laptop: message panel left (sticky), tickets right; phone: title, your details, tickets, tips */
+:root{color-scheme:dark;--bg:#0e0e12;--panel:#18181d;--line:#2c2c33;--ink:#f4f4f2;--dim:#a9a9b2;--yel:#ffd60a;--red:#ff453a;--grn:#34c759}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.tag{display:inline-block;font:700 15px Inter,sans-serif;color:#0e0e12;background:var(--yel);padding:4px 12px;border-radius:999px}
+h1{font:400 clamp(40px,6vw,64px)/1.02 Anton,Impact,sans-serif;margin:14px 0 10px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:18px;color:var(--dim);max-width:34em;margin:0}
+.lede b{color:var(--ink)}
+.grid{display:grid;gap:28px;margin-top:28px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.side{position:sticky;top:20px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.card h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 12px;letter-spacing:.01em}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
+input{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#0e0e12;border:1.5px solid #3a3a43;border-radius:12px;padding:12px 14px}
+input:focus,button:focus-visible,a.btn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hint{font-size:14px;color:var(--dim);margin:8px 0 0}
+.preview{white-space:pre-wrap;font-size:15px;line-height:1.5;background:#0e0e12;border:1px dashed #3a3a43;border-radius:12px;padding:14px;margin:14px 0 0}
+.all{display:block;text-align:center;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.go{background:var(--yel);color:#0e0e12}
+.ghost{background:transparent;color:var(--ink);border-color:#4a4a55}
+.ghost.ok{border-color:var(--grn);color:var(--grn)}
+.addr{font-size:14px;color:var(--dim);margin-top:6px;overflow-wrap:anywhere;text-align:center}
+.tickets{display:grid;gap:14px}
+.t{display:grid;grid-template-columns:64px minmax(0,1fr);background:var(--panel);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.stub{background:var(--yel);color:#0e0e12;display:flex;align-items:center;justify-content:center;font:400 38px Anton,Impact,sans-serif;position:relative}
+.stub::after{content:"";position:absolute;right:-1px;top:8px;bottom:8px;border-right:3px dashed var(--bg)}
+.body{padding:16px 18px}
+.name{font:400 30px/1.05 Anton,Impact,sans-serif;letter-spacing:.01em}
+.how{font-size:15px;color:var(--dim);margin:4px 0 12px;overflow-wrap:anywhere}
+.how b{color:var(--ink);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+@media(min-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:700 15px Inter;align-items:center;justify-content:center;margin-bottom:8px}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--dim);font-size:15px}
+h3{font:400 34px/1.05 Anton,Impact,sans-serif;margin:0 0 16px}
+.share{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.wa{background:var(--grn);color:#062b12}
+.small{font-size:14px;color:var(--dim);max-width:60em;margin:18px 0 0}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="wrap">
+    <span class="tag">#NotBuyingIt</span>
+    <h1>Fed up with <em>raffle spam texts?</em> Tell the sites behind them.</h1>
+    <p class="lede">One phone in Brooklyn got <b>300+ raffle texts</b> from numbers it never gave out. Most of the links ran through these six sites. Tap each one and send a complaint. It takes about a minute.</p>
+
+    <div class="grid">
+      <div class="side">
+        <div class="card">
+          <h2>Your details (optional)</h2>
+          <label for="num">Your cell number</label>
+          <input id="num" type="tel" inputmode="tel" autocomplete="tel" placeholder="So they can find it and remove it">
+          <label for="nm">Your name</label>
+          <input id="nm" type="text" autocomplete="name" placeholder="Leave blank to stay anonymous">
+          <p class="hint">Nothing you type is saved or sent by this page. It only fills in the message below.</p>
+          <div class="preview" id="pv"></div>
+          <a class="btn go all" id="allBtn" href="#">Email Spyn, HarpGive and Connext at once</a>
+          <div class="addr">contact@surjcom.com, info@harpgive.com, support@connext.ms</div>
+        </div>
+      </div>
+
+      <div class="tickets" id="tk"></div>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="wrap">
+    <h3>Then stop feeding it</h3>
+    <ol class="steps">
+      <li><b>Don't buy from a text you didn't ask for</b><span>Every sale tells the sender the texts work, so you get more.</span></li>
+      <li><b>Reply STOP once</b><span>It's your proof you told them. Keep the confirmation.</span></li>
+      <li><b>Block and report it</b><span>Use Report Junk or Report Spam, or forward the text to 7726 (SPAM) so your carrier sees it.</span></li>
+      <li><b>Tell your own shul or school</b><span>If the raffle is theirs, ask the office to stop using texting marketers. They care what you think.</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="card">
+      <h3>Pass it on</h3>
+      <div class="share">
+        <a class="btn wa" id="waShare" href="#">Share on WhatsApp</a>
+        <button class="btn ghost" id="copyLink" type="button">Copy link</button>
+      </div>
+      <p class="small">Buttons open your own email, phone or WhatsApp. If one doesn't open anything, use the address shown and the Copy message button. Be polite and stick to what happened to you: that's what makes this hard to ignore.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const PAGE_URL = location.href.split("#")[0];
+const SITES = [
+  {n:"Rayze", kind:"call", tel:"7329178900", show:"732-917-8900", how:"Call"},
+  {n:"Spyn", kind:"email", to:"contact@surjcom.com", how:"Email (Spyn is run by Surjcom)"},
+  {n:"HarpGive", kind:"email", to:"info@harpgive.com", how:"Email"},
+  {n:"Fundvisers", kind:"form", url:"https://fundvisers.com/#start", how:"Contact form on their homepage"},
+  {n:"Connext", kind:"email", to:"support@connext.ms", how:"Email"},
+  {n:"The Dream Raffle", kind:"wa", wa:"15167515807", show:"516-751-5807", url:"https://thedreamraffle.org/pages/contact", how:"WhatsApp or their contact page"}
+];
+const $ = id => document.getElementById(id);
+const num = $("num"), nm = $("nm");
+const SUBJ = "Stop the raffle spam texts";
+
+const msg = (who, hi = who) => {
+  const n = num.value.trim(), name = nm.value.trim();
+  return `Hi${hi ? " " + hi : ""},\n\nI keep getting raffle texts from numbers I don't know, with links that go through ${who}. I never signed up for any of them.\n\nPlease remove my number${n ? " (" + n + ")" : ""} from every list, and tell the sellers using your links to stop texting me.\n\n${name ? name + "\n" : ""}#NotBuyingIt`;
+};
+const script = who => `Hi, I keep getting raffle texts with ${who} links from numbers I don't know. I never signed up. Please remove my number${num.value.trim() ? ", " + num.value.trim() + "," : ""} from every list and tell your sellers to stop texting me.`;
+const mailto = (to, who, hi = who) => `mailto:${to}?subject=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(msg(who, hi).replace(/\n/g, "\r\n"))}`;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+function render(){
+  $("tk").innerHTML = SITES.map((s, i) => {
+    let how = "", acts = "";
+    if (s.kind === "call") {
+      how = `${esc(s.how)}: <b>${esc(s.show)}</b>`;
+      acts = `<a class="btn go" href="tel:${s.tel}">Call ${esc(s.n)}</a><button class="btn ghost" type="button" data-copy="script" data-i="${i}">Copy what to say</button>`;
+    } else if (s.kind === "email") {
+      how = `${esc(s.how)}: <b>${esc(s.to)}</b>`;
+      acts = `<a class="btn go" data-mail="${i}" href="#">Email ${esc(s.n)}</a><button class="btn ghost" type="button" data-copy="msg" data-i="${i}">Copy message</button>`;
+    } else if (s.kind === "form") {
+      how = `${esc(s.how)}: paste the message there`;
+      acts = `<a class="btn go" href="${esc(s.url)}" target="_blank" rel="noopener">Open their form</a><button class="btn ghost" type="button" data-copy="msg" data-i="${i}">Copy message</button>`;
+    } else {
+      how = `${esc(s.how)}: <b>${esc(s.show)}</b>`;
+      acts = `<a class="btn go" data-wa="${i}" href="#" target="_blank" rel="noopener">WhatsApp them</a><a class="btn ghost" href="${esc(s.url)}" target="_blank" rel="noopener">Contact page</a>`;
+    }
+    return `<div class="t"><div class="stub">${i + 1}</div><div class="body"><div class="name">${esc(s.n)}</div><div class="how">${how}</div><div class="acts">${acts}</div></div></div>`;
+  }).join("");
+}
+
+function refresh(){
+  $("pv").textContent = msg("[site name]");
+  document.querySelectorAll("[data-mail]").forEach(a => { const s = SITES[a.dataset.mail]; a.href = mailto(s.to, s.n); });
+  document.querySelectorAll("[data-wa]").forEach(a => { const s = SITES[a.dataset.wa]; a.href = `https://wa.me/${s.wa}?text=${encodeURIComponent(msg(s.n))}`; });
+  $("allBtn").href = mailto("contact@surjcom.com,info@harpgive.com,support@connext.ms", "your sites", "");
+  const shareText = "Fed up with raffle spam texts? Here's who's behind most of them, and one tap to tell them. #NotBuyingIt" + (PAGE_URL ? "\n" + PAGE_URL : "");
+  $("waShare").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+}
+
+async function copy(btn, text){
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; btn.classList.add("ok"); }
+  catch(e){ btn.textContent = "Copy blocked: select the text above"; }
+  setTimeout(() => { btn.textContent = old; btn.classList.remove("ok"); }, 2200);
+}
+
+render();
+refresh();
+num.addEventListener("input", refresh);
+nm.addEventListener("input", refresh);
+$("tk").addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  const s = SITES[b.dataset.i];
+  copy(b, b.dataset.copy === "script" ? script(s.n) : msg(s.n));
+});
+$("copyLink").addEventListener("click", e => {
+  copy(e.currentTarget, PAGE_URL || "Link not set yet");
+});
+}
+</script>
+</body>
+</html>
