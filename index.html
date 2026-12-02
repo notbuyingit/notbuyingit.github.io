@@ -1,195 +1,916 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Not Buying It</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Not Buying It: Stop Charity Raffle Spam Texts</title>
+<meta name="description" content="Raffle spam texts keep coming from new numbers after you reply STOP. One-tap complaint emails, carrier reporting, and how to stop feeding it." />
+<meta property="og:title" content="Mazal Tov! You've Won Another Raffle Spam Text." />
+<meta property="og:description" content="One phone. 300+ raffle spam texts. Here's why replying STOP isn't enough, and 1-tap ways to fight back in 10 seconds." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://notbuyingit.github.io/" />
+<meta property="og:image" content="https://notbuyingit.github.io/notbuyingit-whatsapp-status.png" />
+<meta name="theme-color" content="#0A0A0C" />
 <style>
-/* VOICE occasion: a neighborhood campaign, loud but civil
-   IDEA a strip of raffle tickets, each one torn off and handed back
-   PICTURE the six tickets themselves, ranked, each with its complaint button
-   COLOUR fixed night palette from the status image: black ground, ticket yellow, stop-sign red
-   TYPE Anton for names and titles, Inter for everything read
-   LAYOUT laptop: message panel left (sticky), tickets right; phone: title, your details, tickets, tips */
-:root{color-scheme:dark;--bg:#0e0e12;--panel:#18181d;--line:#2c2c33;--ink:#f4f4f2;--dim:#a9a9b2;--yel:#ffd60a;--red:#ff453a;--grn:#34c759}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.tag{display:inline-block;font:700 15px Inter,sans-serif;color:#0e0e12;background:var(--yel);padding:4px 12px;border-radius:999px}
-h1{font:400 clamp(40px,6vw,64px)/1.02 Anton,Impact,sans-serif;margin:14px 0 10px;text-wrap:balance}
-h1 em{font-style:normal;color:var(--red)}
-.lede{font-size:18px;color:var(--dim);max-width:34em;margin:0}
-.lede b{color:var(--ink)}
-.grid{display:grid;gap:28px;margin-top:28px}
-@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.side{position:sticky;top:20px}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
-.card h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 12px;letter-spacing:.01em}
-label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
-input{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#0e0e12;border:1.5px solid #3a3a43;border-radius:12px;padding:12px 14px}
-input:focus,button:focus-visible,a.btn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.hint{font-size:14px;color:var(--dim);margin:8px 0 0}
-.preview{white-space:pre-wrap;font-size:15px;line-height:1.5;background:#0e0e12;border:1px dashed #3a3a43;border-radius:12px;padding:14px;margin:14px 0 0}
-.all{display:block;text-align:center;margin-top:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .12s}
-.btn:active{transform:scale(.97)}
-.go{background:var(--yel);color:#0e0e12}
-.ghost{background:transparent;color:var(--ink);border-color:#4a4a55}
-.ghost.ok{border-color:var(--grn);color:var(--grn)}
-.addr{font-size:14px;color:var(--dim);margin-top:6px;overflow-wrap:anywhere;text-align:center}
-.tickets{display:grid;gap:14px}
-.t{display:grid;grid-template-columns:64px minmax(0,1fr);background:var(--panel);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
-.stub{background:var(--yel);color:#0e0e12;display:flex;align-items:center;justify-content:center;font:400 38px Anton,Impact,sans-serif;position:relative}
-.stub::after{content:"";position:absolute;right:-1px;top:8px;bottom:8px;border-right:3px dashed var(--bg)}
-.body{padding:16px 18px}
-.name{font:400 30px/1.05 Anton,Impact,sans-serif;letter-spacing:.01em}
-.how{font-size:15px;color:var(--dim);margin:4px 0 12px;overflow-wrap:anywhere}
-.how b{color:var(--ink);font-weight:700}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
-@media(min-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.steps li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;counter-increment:s}
-.steps li::before{content:counter(s);display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:700 15px Inter;align-items:center;justify-content:center;margin-bottom:8px}
-.steps b{display:block;font-size:17px}
-.steps span{color:var(--dim);font-size:15px}
-h3{font:400 34px/1.05 Anton,Impact,sans-serif;margin:0 0 16px}
-.share{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.wa{background:var(--grn);color:#062b12}
-.small{font-size:14px;color:var(--dim);max-width:60em;margin:18px 0 0}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+  :root {
+    --bg: #0A0A0C;
+    --surface: #151519;
+    --surface-2: #1E1E24;
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #F5F5F7;
+    --muted: #A1A1AA;
+    --yellow: #FFD426;
+    --red: #FF3B30;
+    --green: #30D158;
+    --wa: #25D366;
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 90% 420px at 50% 0%, rgba(255, 59, 48, 0.14), rgba(10, 10, 12, 0) 70%),
+      var(--bg);
+    min-height: 100vh;
+    padding-bottom: 92px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  /* Hero */
+  header.hero {
+    padding: 40px 0 28px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 212, 38, 0.12);
+    border: 1px solid rgba(255, 212, 38, 0.35);
+    color: var(--yellow);
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: "Impact", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+    font-size: clamp(2.4rem, 9.5vw, 4rem);
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  h1 .red { color: var(--red); }
+  h1 .yellow { color: var(--yellow); }
+
+  .hero-lead {
+    font-size: 1.05rem;
+    color: #D4D4D8;
+    margin-bottom: 22px;
+  }
+  .hero-lead strong { color: #FFFFFF; }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 13px 18px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease, background 0.12s ease;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--yellow);
+    color: #0A0A0C;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover { background: #27272F; }
+
+  .btn-wa {
+    background: var(--wa);
+    color: #062811;
+  }
+
+  .btn-sm {
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    border-radius: 10px;
+  }
+
+  /* Chat demo */
+  .chat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 22px 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .chat-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+  .chat-meta .late { color: #FF6961; font-weight: 700; }
+
+  .bubble-in {
+    align-self: flex-start;
+    max-width: 90%;
+    background: #232329;
+    padding: 12px 15px;
+    border-radius: 18px 18px 18px 6px;
+    font-size: 0.94rem;
+    color: #F4F4F5;
+  }
+  .bubble-in code {
+    color: var(--yellow);
+    font-weight: 700;
+    font-family: inherit;
+  }
+
+  .bubble-out {
+    align-self: flex-end;
+    background: var(--green);
+    color: #FFFFFF;
+    font-weight: 800;
+    padding: 8px 18px;
+    border-radius: 18px 18px 6px 18px;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* Sections */
+  section {
+    margin: 38px 0;
+  }
+
+  .sec-kicker {
+    color: var(--yellow);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    font-size: clamp(1.45rem, 5vw, 1.9rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .sec-sub {
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin-bottom: 18px;
+  }
+
+  /* Optional local-only phone prefill */
+  .prefill-bar {
+    background: var(--surface);
+    border: 1px solid rgba(255, 212, 38, 0.35);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .prefill-bar label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--yellow);
+    margin-bottom: 6px;
+  }
+
+  .prefill-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .prefill-bar input {
+    flex: 1;
+    background: #0A0A0C;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: #FFFFFF;
+    padding: 10px 12px;
+    font-size: 0.96rem;
+    outline: none;
+  }
+  .prefill-bar input:focus {
+    border-color: var(--yellow);
+  }
+
+  .privacy-note {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Mass action banner */
+  .blast-card {
+    background: linear-gradient(135deg, rgba(255, 212, 38, 0.16), rgba(255, 59, 48, 0.1));
+    border: 1px solid rgba(255, 212, 38, 0.45);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .blast-card h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+  .blast-card p {
+    font-size: 0.88rem;
+    color: #E4E4E7;
+  }
+
+  /* Platform cards */
+  .platform-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .p-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .p-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .p-name {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .p-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--yellow);
+    color: #0A0A0C;
+    font-size: 0.8rem;
+    font-weight: 900;
+  }
+
+  .p-meta {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .p-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Script box */
+  .script-box {
+    background: #101014;
+    border: 1px dashed rgba(255, 212, 38, 0.45);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .script-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--yellow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .script-text {
+    font-size: 0.92rem;
+    color: #E4E4E7;
+    white-space: pre-line;
+    margin-bottom: 12px;
+  }
+
+  /* Info cards grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 600px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .info-card h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #FFFFFF;
+  }
+  .info-card p {
+    font-size: 0.9rem;
+    color: #D4D4D8;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255, 59, 48, 0.16);
+    color: #FF6961;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tag.gold {
+    background: rgba(255, 212, 38, 0.14);
+    color: var(--yellow);
+  }
+
+  /* Steps */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .step-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--yellow);
+    color: #0A0A0C;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+  .step h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+  .step p {
+    font-size: 0.9rem;
+    color: #D4D4D8;
+  }
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  /* Legal callout */
+  .legal-box {
+    background: var(--surface);
+    border-left: 4px solid var(--yellow);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .legal-box p {
+    font-size: 0.9rem;
+    color: #D4D4D8;
+  }
+  .legal-box strong { color: #FFFFFF; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 26px 0 18px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  /* Sticky bottom share bar */
+  .sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 15, 19, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    z-index: 50;
+  }
+  .sticky-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+  }
+  .sticky-inner .btn {
+    flex: 1;
+    padding: 11px 12px;
+    font-size: 0.88rem;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 76px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--yellow);
+    color: #0A0A0C;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 10px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 60;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 </style>
 </head>
 <body>
-<div class="band">
   <div class="wrap">
-    <span class="tag">#NotBuyingIt</span>
-    <h1>Fed up with <em>raffle spam texts?</em> Tell the sites behind them.</h1>
-    <p class="lede">One phone in Brooklyn got <b>300+ raffle texts</b> from numbers it never gave out. Most of the links ran through these six sites. Tap each one and send a complaint. It takes about a minute.</p>
+    <header class="hero">
+      <div class="eyebrow">🎟️ Not Buying It · Community Spam Guide</div>
+      <h1>
+        YOU'VE WON ANOTHER<br/>
+        <span class="red">RAFFLE SPAM</span> TEXT.
+      </h1>
+      <p class="hero-lead">
+        One phone. <strong>300+ unsolicited raffle texts.</strong> Replying <strong>STOP</strong> doesn't make them go away, because they keep coming from <strong>new numbers</strong>, with <strong>seller tracking codes</strong> in the links.
+      </p>
+      <div class="hero-actions">
+        <a href="#optout" class="btn btn-primary">1-Tap Opt-Out Emails</a>
+        <a href="#report" class="btn btn-secondary">Report Carriers &amp; Regulators</a>
+      </div>
 
-    <div class="grid">
-      <div class="side">
-        <div class="card">
-          <h2>Your details (optional)</h2>
-          <label for="num">Your cell number</label>
-          <input id="num" type="tel" inputmode="tel" autocomplete="tel" placeholder="So they can find it and remove it">
-          <label for="nm">Your name</label>
-          <input id="nm" type="text" autocomplete="name" placeholder="Leave blank to stay anonymous">
-          <p class="hint">Nothing you type is saved or sent by this page. It only fills in the message below.</p>
-          <div class="preview" id="pv"></div>
-          <a class="btn go all" id="allBtn" href="#">Email Rayze, Spyn, HarpGive and Connext at once</a>
-          <div class="addr">nj@duvys.com, contact@surjcom.com, info@harpgive.com, support@connext.ms</div>
+      <div class="chat-box" aria-label="Example spam text exchange">
+        <div class="chat-meta">Unknown number · 8:47 PM</div>
+        <div class="bubble-in">
+          LAST CHANCE! $100K live draw TONIGHT. Only 95 tix left! 🔥 <code>Stop2End</code>
+        </div>
+        <div class="bubble-out">STOP</div>
+        <div class="chat-meta">New number · 2 days later · <span class="late">9:29 PM</span></div>
+        <div class="bubble-in">
+          Win a VIP suite! 🎉 Spin now, drawing Sunday! <code>Stop2Quit</code>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: 1-TAP OPT OUT -->
+    <section id="optout">
+      <div class="sec-kicker">Step 1 · Hit The Platforms</div>
+      <h2>Tell the 6 Platforms You're Done</h2>
+      <p class="sec-sub">
+        Most of the links in these spam texts run through the 6 platforms below. They host the campaigns. They aren't necessarily the ones pressing send, but they can enforce opt-in rules and cut off sellers who spam.
+      </p>
+
+      <div class="prefill-bar">
+        <label for="phoneInput">Optional: Add your phone # to auto-fill every message below</label>
+        <div class="prefill-row">
+          <input id="phoneInput" type="tel" placeholder="e.g. 718-555-0199 (optional)" autocomplete="off" />
+          <button type="button" class="btn btn-secondary btn-sm" id="clearPhone">Clear</button>
+        </div>
+        <div class="privacy-note">🔒 Stays 100% in your browser. Nothing is stored, logged, or sent to any server.</div>
+      </div>
+
+      <div class="blast-card">
+        <h3>⚡ Fastest Option: Email All 4 Email Platforms in One Tap</h3>
+        <p>Opens your email app with Rayze, Spyn, HarpGive, and Connext pre-addressed and the opt-out demand already written. (Fundvisers uses a site contact form, and The Dream Raffle uses WhatsApp below.)</p>
+        <div>
+          <a id="emailAllBtn" class="btn btn-primary btn-sm" href="#">Email All 4 Platforms Now</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="copyScriptBtn">Copy Opt-Out Script</button>
         </div>
       </div>
 
-      <div class="tickets" id="tk"></div>
-    </div>
-  </div>
-</div>
+      <div class="platform-list">
+        <div class="p-card">
+          <div class="p-top">
+            <div>
+              <div class="p-name"><span class="p-num">1</span> Rayze <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">rayze.it</span></div>
+              <div class="p-meta">Operated by Duvys Media (Lakewood, NJ) · nj@duvys.com · 732-917-8900</div>
+            </div>
+          </div>
+          <div class="p-actions">
+            <a class="btn btn-primary btn-sm mail-link" data-to="nj@duvys.com" data-name="Rayze" href="#">1-Tap Email</a>
+            <a class="btn btn-secondary btn-sm" href="tel:+17329178900">Call 732-917-8900</a>
+          </div>
+        </div>
 
-<div class="band" style="padding-top:0">
-  <div class="wrap">
-    <h3>Then stop feeding it</h3>
-    <ol class="steps">
-      <li><b>Don't buy from a text you didn't ask for</b><span>Every sale tells the sender the texts work, so you get more.</span></li>
-      <li><b>Reply STOP once</b><span>It's your proof you told them. Keep the confirmation.</span></li>
-      <li><b>Block and report it</b><span>Use Report Junk or Report Spam, or forward the text to 7726 (SPAM) so your carrier sees it.</span></li>
-      <li><b>Tell your own shul or school</b><span>If the raffle is theirs, ask the office to stop using texting marketers. They care what you think.</span></li>
-    </ol>
-  </div>
-</div>
+        <div class="p-card">
+          <div class="p-top">
+            <div>
+              <div class="p-name"><span class="p-num">2</span> Spyn <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">spyn.it</span></div>
+              <div class="p-meta">Credited to SurjCom LLC (Long Branch, NJ) · contact@surjcom.com</div>
+            </div>
+          </div>
+          <div class="p-actions">
+            <a class="btn btn-primary btn-sm mail-link" data-to="contact@surjcom.com" data-name="Spyn" href="#">1-Tap Email</a>
+          </div>
+        </div>
 
-<div class="band" style="padding-top:0">
-  <div class="wrap">
-    <div class="card">
-      <h3>Pass it on</h3>
-      <div class="share">
-        <a class="btn wa" id="waShare" href="#">Share on WhatsApp</a>
-        <button class="btn ghost" id="copyLink" type="button">Copy link</button>
+        <div class="p-card">
+          <div class="p-top">
+            <div>
+              <div class="p-name"><span class="p-num">3</span> HarpGive <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">harpgive.com</span></div>
+              <div class="p-meta">Digital raffle &amp; spin-to-pay platform · info@harpgive.com</div>
+            </div>
+          </div>
+          <div class="p-actions">
+            <a class="btn btn-primary btn-sm mail-link" data-to="info@harpgive.com" data-name="HarpGive" href="#">1-Tap Email</a>
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-top">
+            <div>
+              <div class="p-name"><span class="p-num">4</span> Fundvisers <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">fundvisers.com</span></div>
+              <div class="p-meta">Watch &amp; luxury prize spin raffles · Contact form on fundvisers.com</div>
+            </div>
+          </div>
+          <div class="p-actions">
+            <a class="btn btn-primary btn-sm" href="https://fundvisers.com/#start" target="_blank" rel="noopener noreferrer">Open Site Contact</a>
+            <button type="button" class="btn btn-secondary btn-sm copy-inline-btn" data-name="Fundvisers">Copy Script</button>
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-top">
+            <div>
+              <div class="p-name"><span class="p-num">5</span> Connext <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">connext.ms</span></div>
+              <div class="p-meta">Messaging / campaign routing · support@connext.ms</div>
+            </div>
+          </div>
+          <div class="p-actions">
+            <a class="btn btn-primary btn-sm mail-link" data-to="support@connext.ms" data-name="Connext" href="#">1-Tap Email</a>
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-top">
+            <div>
+              <div class="p-name"><span class="p-num">6</span> The Dream Raffle <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">thedreamraffle.org</span></div>
+              <div class="p-meta">Am Yisrael Chai raffle · WhatsApp 516-751-5807</div>
+            </div>
+          </div>
+          <div class="p-actions">
+            <a id="waDreamBtn" class="btn btn-wa btn-sm" target="_blank" rel="noopener noreferrer" href="#">1-Tap WhatsApp Opt-Out</a>
+          </div>
+        </div>
       </div>
-      <p class="small">Buttons open your own email, phone or WhatsApp. If one doesn't open anything, use the address shown and the Copy message button. Be polite and stick to what happened to you: that's what makes this hard to ignore.</p>
+
+      <div class="script-box">
+        <div class="script-label">Pre-Filled Message Preview</div>
+        <div class="script-text" id="scriptPreview"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HOW THE SPAM WORKS -->
+    <section id="how">
+      <div class="sec-kicker">What's Actually Happening</div>
+      <h2>Why Replying "STOP" Never Stops It</h2>
+      <p class="sec-sub">
+        When you look closely at the links, area codes, and checkout pages across hundreds of these texts, the same playbook repeats over and over:
+      </p>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <span class="tag">Follow The Money</span>
+          <h3>Commissioned Affiliate Codes</h3>
+          <p>
+            Look at the end of the links: <code>?ref=1012</code>, <code>?aff=/5</code>, <code>?aff=aj2</code>, <code>?utm_campaign=18.y</code>. Codes like these credit each sale to a seller, and the same codes keep turning up across different raffles.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <span class="tag">Number Rotation</span>
+          <h3>Burner "Snowshoeing" Numbers</h3>
+          <p>
+            Texts arrive from random MS (601), AR (501), TX (254), MO (660), OH (419), and 833 toll-free numbers. Blocking or replying STOP to one number doesn't stop the next burner number two days later.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <span class="tag gold">Watch For This</span>
+          <h3>Mashed-Up Opt-Out Words</h3>
+          <p>
+            Notice <code>Stop2End</code>, <code>StopEnds</code>, <code>Stop2Quit</code>, and <code>ReplyStop</code> jammed together without spaces? Always reply with the single clean word <strong>STOP</strong> so carriers log the revocation.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <span class="tag gold">Pressure Tactics</span>
+          <h3>Late-Night Blasts &amp; Spin-to-Pay</h3>
+          <p>
+            Late-night texts push urgency ("Only 95 left!", "Draw TONIGHT!"). Check the live page before you believe the count. Many checkouts are "spin-to-pay," where a random spin decides what you're charged.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: REPORT TO CARRIERS & REGULATORS -->
+    <section id="report">
+      <div class="sec-kicker">Step 2 · Cut Off Their Infrastructure</div>
+      <h2>Report the Carriers &amp; Regulators</h2>
+      <p class="sec-sub">
+        Wholesale SMS carriers can suspend an entire spammer's account at once. State regulators can pull raffle and fundraising privileges.
+      </p>
+
+      <div class="step-list">
+        <div class="step">
+          <div class="step-badge">1</div>
+          <div>
+            <h3>Reply "STOP" (exact word) &amp; Screenshot Every Text</h3>
+            <p>
+              Take a screenshot showing the full sender number, timestamp, and message. Reply with the single clean word <strong>STOP</strong> (never <code>Stop2End</code>) so carrier gateways register your opt-out. If a sender keeps texting after your STOP, that screenshot is your best evidence.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-badge">2</div>
+          <div>
+            <h3>Forward to 7726 (SPAM) &amp; Report the Wholesale Carrier</h3>
+            <p>
+              Forward every spam text to <strong>7726</strong> (on Google Voice, use Report spam instead, since it can't text 7726). Then run the sender number through a free carrier lookup: some of these rotating numbers trace back to wholesale carriers like Bandwidth.
+            </p>
+            <div class="link-row">
+              <a class="btn btn-secondary btn-sm" href="https://freecarrierlookup.com/" target="_blank" rel="noopener noreferrer">FreeCarrierLookup</a>
+              <a class="btn btn-secondary btn-sm" href="https://www.bandwidth.com/legal/report-a-phone-number/" target="_blank" rel="noopener noreferrer">Bandwidth Abuse Form</a>
+              <a class="btn btn-secondary btn-sm" href="mailto:stopspam@twilio.com?subject=Unsolicited%20SMS%20Spam%20Report">Email Twilio Abuse</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-badge">3</div>
+          <div>
+            <h3>Report Unlicensed Online Raffles &amp; Deceptive Claims</h3>
+            <p>
+              While federal Do-Not-Call rules broadly exempt tax-exempt nonprofits, <strong>state charitable gaming and charity regulators</strong> strictly regulate online raffles, paid third-party promoters, and deceptive fundraising claims.
+            </p>
+            <div class="link-row">
+              <a class="btn btn-secondary btn-sm" href="https://consumercomplaints.fcc.gov/" target="_blank" rel="noopener noreferrer">FCC Complaint</a>
+              <a class="btn btn-secondary btn-sm" href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener noreferrer">FTC Report</a>
+              <a class="btn btn-secondary btn-sm" href="https://www.oag.ca.gov/charities/raffles" target="_blank" rel="noopener noreferrer">CA AG Raffles</a>
+              <a class="btn btn-secondary btn-sm" href="https://www.njconsumeraffairs.gov/lgccc" target="_blank" rel="noopener noreferrer">NJ LGCCC (Raffles)</a>
+              <a class="btn btn-secondary btn-sm" href="https://www.charitiesnys.com/" target="_blank" rel="noopener noreferrer">NY Charities Bureau</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LEGAL MYTHBUSTER -->
+    <section id="laws">
+      <div class="sec-kicker">Know What Actually Works</div>
+      <h2>"Aren't Charities Exempt From Spam Laws?"</h2>
+      <div class="legal-box">
+        <p>
+          <strong>Partly. That's why carrier and state raffle rules matter more than Do-Not-Call.</strong> Under federal TCPA rules, messages sent by or on behalf of a tax-exempt nonprofit are generally exempt from the National Do-Not-Call Registry and the federal 8 a.m. to 9 p.m. quiet hours, even when commissioned marketers send them. That is why relying on the Do-Not-Call list alone rarely stops these texts.
+        </p>
+        <p>
+          <strong>Carrier rules do NOT exempt spam:</strong> Texting networks' own rules ban rotating numbers to dodge spam filters ("snowshoeing"), nonprofit or not. Forwarding every text to <strong>7726</strong> and filing carrier abuse reports hits where it actually hurts.
+        </p>
+        <p>
+          <strong>State online raffle laws are strict:</strong> California's Attorney General confirms that <strong>Cal. Penal Code § 320.5</strong> prohibits running a raffle or selling tickets over the Internet and requires at least 90% of gross receipts to go to California charitable purposes. In New Jersey, raffle tickets generally have to be sold in person or by mail, not online. New York requires Gaming Commission approval before raffle tickets are sold online, and only to buyers located in New York.
+        </p>
+        <p>
+          <strong>Want to catch who leaked your number next time?</strong> Give each charity or raffle checkout a unique Google Voice number or <code>yourname+org@gmail.com</code> alias. Whichever one starts getting unrelated raffle texts tells you exactly where your data went.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SHARE / REPOST -->
+    <section id="share">
+      <div class="sec-kicker">Step 3 · Starve The Spam</div>
+      <h2>Don't Buy From Spam. Share This.</h2>
+      <p class="sec-sub">
+        These texts keep coming because enough people click and buy. If you want to help a cause, go straight to a charity you trust, never through an unsolicited text link.
+      </p>
+      <div class="hero-actions">
+        <a id="waShareBtn" class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="#">Share on WhatsApp</a>
+        <button type="button" class="btn btn-primary" id="copyUrlBtn">Copy Link</button>
+        <a class="btn btn-secondary" href="./notbuyingit-whatsapp-status.png" download="notbuyingit-whatsapp-status.png">Download Status Image</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <strong>Disclaimer:</strong> This page is a community consumer-awareness resource based on publicly available contact information, recipient-logged text messages, and published federal/state statutes. Nothing here is legal advice; consult a licensed TCPA or consumer-protection attorney for legal counsel. Listing a software or fundraising platform indicates that links observed in unsolicited texts routed through that platform, not an allegation that the software vendor personally sent the SMS messages.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Sticky bottom action bar -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a id="stickyEmailAll" class="btn btn-primary" href="#">1-Tap Email All 4</a>
+      <a id="stickyWaShare" class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="#">Share on WhatsApp</a>
     </div>
   </div>
-</div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
 
 <script>
-{
-const PAGE_URL = location.href.split("#")[0];
-const SITES = [
-  {n:"Rayze", kind:"both", to:"nj@duvys.com", tel:"7329178900", show:"732-917-8900", how:"Email (Rayze is run by Duvys Media)"},
-  {n:"Spyn", kind:"email", to:"contact@surjcom.com", how:"Email (Spyn is run by Surjcom)"},
-  {n:"HarpGive", kind:"email", to:"info@harpgive.com", how:"Email"},
-  {n:"Fundvisers", kind:"form", url:"https://fundvisers.com/#start", how:"Contact form on their homepage"},
-  {n:"Connext", kind:"email", to:"support@connext.ms", how:"Email"},
-  {n:"The Dream Raffle", kind:"wa", wa:"15167515807", show:"516-751-5807", url:"https://thedreamraffle.org/pages/contact", how:"WhatsApp or their contact page"}
-];
-const $ = id => document.getElementById(id);
-const num = $("num"), nm = $("nm");
-const SUBJ = "Stop the raffle spam texts";
+(function () {
+  const phoneInput = document.getElementById("phoneInput");
+  const clearPhone = document.getElementById("clearPhone");
+  const scriptPreview = document.getElementById("scriptPreview");
+  const emailAllBtn = document.getElementById("emailAllBtn");
+  const stickyEmailAll = document.getElementById("stickyEmailAll");
+  const waDreamBtn = document.getElementById("waDreamBtn");
+  const copyScriptBtn = document.getElementById("copyScriptBtn");
+  const copyUrlBtn = document.getElementById("copyUrlBtn");
+  const waShareBtn = document.getElementById("waShareBtn");
+  const stickyWaShare = document.getElementById("stickyWaShare");
+  const toast = document.getElementById("toast");
 
-const msg = (who, hi = who) => {
-  const n = num.value.trim(), name = nm.value.trim();
-  return `Hi${hi ? " " + hi : ""},\n\nI keep getting raffle texts from numbers I don't know, with links that go through ${who}. I never signed up for any of them.\n\nPlease remove my number${n ? " (" + n + ")" : ""} from every list, and tell the sellers using your links to stop texting me.\n\n${name ? name + "\n" : ""}#NotBuyingIt`;
-};
-const script = who => `Hi, I keep getting raffle texts with ${who} links from numbers I don't know. I never signed up. Please remove my number${num.value.trim() ? ", " + num.value.trim() + "," : ""} from every list and tell your sellers to stop texting me.`;
-const mailto = (to, who, hi = who) => `mailto:${to}?subject=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(msg(who, hi).replace(/\n/g, "\r\n"))}`;
+  const ALL_EMAILS = [
+    "nj@duvys.com",
+    "contact@surjcom.com",
+    "info@harpgive.com",
+    "support@connext.ms"
+  ].join(",");
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const SUBJECT = "STOP: Unsolicited raffle spam texts. Remove my number";
 
-function render(){
-  $("tk").innerHTML = SITES.map((s, i) => {
-    let how = "", acts = "";
-    if (s.kind === "both") {
-      how = `${esc(s.how)}: <b>${esc(s.to)}</b> or call <b>${esc(s.show)}</b>`;
-      acts = `<a class="btn go" data-mail="${i}" href="#">Email ${esc(s.n)}</a><a class="btn ghost" href="tel:${s.tel}">Call</a><button class="btn ghost" type="button" data-copy="msg" data-i="${i}">Copy message</button>`;
-    } else if (s.kind === "email") {
-      how = `${esc(s.how)}: <b>${esc(s.to)}</b>`;
-      acts = `<a class="btn go" data-mail="${i}" href="#">Email ${esc(s.n)}</a><button class="btn ghost" type="button" data-copy="msg" data-i="${i}">Copy message</button>`;
-    } else if (s.kind === "form") {
-      how = `${esc(s.how)}: paste the message there`;
-      acts = `<a class="btn go" href="${esc(s.url)}" target="_blank" rel="noopener">Open their form</a><button class="btn ghost" type="button" data-copy="msg" data-i="${i}">Copy message</button>`;
-    } else {
-      how = `${esc(s.how)}: <b>${esc(s.show)}</b>`;
-      acts = `<a class="btn go" data-wa="${i}" href="#" target="_blank" rel="noopener">WhatsApp them</a><a class="btn ghost" href="${esc(s.url)}" target="_blank" rel="noopener">Contact page</a>`;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  function buildBody(platformName) {
+    const raw = (phoneInput.value || "").trim();
+    const numLabel = raw ? " (" + raw + ")" : "";
+    const target = platformName ? (" linked to " + platformName) : "";
+    return (
+      "Hello,\n\n" +
+      "I am receiving unsolicited raffle spam text messages from rotating phone numbers" + target + ".\n\n" +
+      "I never signed up for raffle texts. Please permanently remove my number" + numLabel + " from every list and campaign on your platform, and require your sellers and affiliates to stop texting me immediately.\n\n" +
+      "Please confirm removal in writing."
+    );
+  }
+
+  function updateLinks() {
+    const genericBody = buildBody("");
+    scriptPreview.textContent = genericBody;
+
+    const allHref = "mailto:" + ALL_EMAILS +
+      "?subject=" + encodeURIComponent(SUBJECT) +
+      "&body=" + encodeURIComponent(genericBody);
+    emailAllBtn.href = allHref;
+    stickyEmailAll.href = allHref;
+
+    document.querySelectorAll(".mail-link").forEach((el) => {
+      const to = el.getAttribute("data-to");
+      const name = el.getAttribute("data-name");
+      el.href = "mailto:" + to +
+        "?subject=" + encodeURIComponent(SUBJECT) +
+        "&body=" + encodeURIComponent(buildBody(name));
+    });
+
+    const dreamBody = buildBody("The Dream Raffle");
+    waDreamBtn.href = "https://wa.me/15167515807?text=" + encodeURIComponent(dreamBody);
+  }
+
+  const shareText =
+    "Tired of getting 9 PM raffle spam texts from new numbers every time you reply STOP? Here's who's behind the links + 1-tap ways to make it stop 👉 https://notbuyingit.github.io";
+  const waShareHref = "https://wa.me/?text=" + encodeURIComponent(shareText);
+  waShareBtn.href = waShareHref;
+  stickyWaShare.href = waShareHref;
+
+  phoneInput.addEventListener("input", updateLinks);
+  clearPhone.addEventListener("click", () => {
+    phoneInput.value = "";
+    updateLinks();
+    phoneInput.focus();
+  });
+
+  copyScriptBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(buildBody(""));
+      showToast("Opt-out script copied!");
+    } catch {
+      showToast("Select and copy the script below");
     }
-    return `<div class="t"><div class="stub">${i + 1}</div><div class="body"><div class="name">${esc(s.n)}</div><div class="how">${how}</div><div class="acts">${acts}</div></div></div>`;
-  }).join("");
-}
+  });
 
-function refresh(){
-  $("pv").textContent = msg("[site name]");
-  document.querySelectorAll("[data-mail]").forEach(a => { const s = SITES[a.dataset.mail]; a.href = mailto(s.to, s.n); });
-  document.querySelectorAll("[data-wa]").forEach(a => { const s = SITES[a.dataset.wa]; a.href = `https://wa.me/${s.wa}?text=${encodeURIComponent(msg(s.n))}`; });
-  $("allBtn").href = mailto("nj@duvys.com,contact@surjcom.com,info@harpgive.com,support@connext.ms", "your sites", "");
-  const shareText = "Fed up with raffle spam texts? Here's who's behind most of them, and one tap to tell them. #NotBuyingIt" + (PAGE_URL ? "\n" + PAGE_URL : "");
-  $("waShare").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
-}
+  document.querySelectorAll(".copy-inline-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const name = btn.getAttribute("data-name") || "";
+      try {
+        await navigator.clipboard.writeText(buildBody(name));
+        showToast("Script copied for " + name + "!");
+      } catch {
+        showToast("Select and copy the script below");
+      }
+    });
+  });
 
-async function copy(btn, text){
-  const old = btn.textContent;
-  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; btn.classList.add("ok"); }
-  catch(e){ btn.textContent = "Copy blocked: select the text above"; }
-  setTimeout(() => { btn.textContent = old; btn.classList.remove("ok"); }, 2200);
-}
+  copyUrlBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("https://notbuyingit.github.io");
+      showToast("Link copied!");
+    } catch {
+      showToast("https://notbuyingit.github.io");
+    }
+  });
 
-render();
-refresh();
-num.addEventListener("input", refresh);
-nm.addEventListener("input", refresh);
-$("tk").addEventListener("click", e => {
-  const b = e.target.closest("[data-copy]");
-  if (!b) return;
-  const s = SITES[b.dataset.i];
-  copy(b, b.dataset.copy === "script" ? script(s.n) : msg(s.n));
-});
-$("copyLink").addEventListener("click", e => {
-  copy(e.currentTarget, PAGE_URL || "Link not set yet");
-});
-}
+  updateLinks();
+})();
 </script>
 </body>
 </html>
