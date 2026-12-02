@@ -81,8 +81,8 @@ h3{font:400 34px/1.05 Anton,Impact,sans-serif;margin:0 0 16px}
           <input id="nm" type="text" autocomplete="name" placeholder="Leave blank to stay anonymous">
           <p class="hint">Nothing you type is saved or sent by this page. It only fills in the message below.</p>
           <div class="preview" id="pv"></div>
-          <a class="btn go all" id="allBtn" href="#">Email Spyn, HarpGive and Connext at once</a>
-          <div class="addr">contact@surjcom.com, info@harpgive.com, support@connext.ms</div>
+          <a class="btn go all" id="allBtn" href="#">Email Rayze, Spyn, HarpGive and Connext at once</a>
+          <div class="addr">nj@duvys.com, contact@surjcom.com, info@harpgive.com, support@connext.ms</div>
         </div>
       </div>
 
@@ -120,7 +120,7 @@ h3{font:400 34px/1.05 Anton,Impact,sans-serif;margin:0 0 16px}
 {
 const PAGE_URL = location.href.split("#")[0];
 const SITES = [
-  {n:"Rayze", kind:"call", tel:"7329178900", show:"732-917-8900", how:"Call"},
+  {n:"Rayze", kind:"both", to:"nj@duvys.com", tel:"7329178900", show:"732-917-8900", how:"Email (Rayze is run by Duvys Media)"},
   {n:"Spyn", kind:"email", to:"contact@surjcom.com", how:"Email (Spyn is run by Surjcom)"},
   {n:"HarpGive", kind:"email", to:"info@harpgive.com", how:"Email"},
   {n:"Fundvisers", kind:"form", url:"https://fundvisers.com/#start", how:"Contact form on their homepage"},
@@ -143,9 +143,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 function render(){
   $("tk").innerHTML = SITES.map((s, i) => {
     let how = "", acts = "";
-    if (s.kind === "call") {
-      how = `${esc(s.how)}: <b>${esc(s.show)}</b>`;
-      acts = `<a class="btn go" href="tel:${s.tel}">Call ${esc(s.n)}</a><button class="btn ghost" type="button" data-copy="script" data-i="${i}">Copy what to say</button>`;
+    if (s.kind === "both") {
+      how = `${esc(s.how)}: <b>${esc(s.to)}</b> or call <b>${esc(s.show)}</b>`;
+      acts = `<a class="btn go" data-mail="${i}" href="#">Email ${esc(s.n)}</a><a class="btn ghost" href="tel:${s.tel}">Call</a><button class="btn ghost" type="button" data-copy="msg" data-i="${i}">Copy message</button>`;
     } else if (s.kind === "email") {
       how = `${esc(s.how)}: <b>${esc(s.to)}</b>`;
       acts = `<a class="btn go" data-mail="${i}" href="#">Email ${esc(s.n)}</a><button class="btn ghost" type="button" data-copy="msg" data-i="${i}">Copy message</button>`;
@@ -164,7 +164,7 @@ function refresh(){
   $("pv").textContent = msg("[site name]");
   document.querySelectorAll("[data-mail]").forEach(a => { const s = SITES[a.dataset.mail]; a.href = mailto(s.to, s.n); });
   document.querySelectorAll("[data-wa]").forEach(a => { const s = SITES[a.dataset.wa]; a.href = `https://wa.me/${s.wa}?text=${encodeURIComponent(msg(s.n))}`; });
-  $("allBtn").href = mailto("contact@surjcom.com,info@harpgive.com,support@connext.ms", "your sites", "");
+  $("allBtn").href = mailto("nj@duvys.com,contact@surjcom.com,info@harpgive.com,support@connext.ms", "your sites", "");
   const shareText = "Fed up with raffle spam texts? Here's who's behind most of them, and one tap to tell them. #NotBuyingIt" + (PAGE_URL ? "\n" + PAGE_URL : "");
   $("waShare").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
 }
